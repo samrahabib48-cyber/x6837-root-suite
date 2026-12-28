@@ -5,3 +5,4 @@
 -dontwarn kotlinx.**
 -keep class com.x6837.aiagent.MainActivity { *; }
 -keep class com.x6837.aiagent.MainViewModel { *; }
+-keep class com.x6837.aiagent.core.AgentForegroundService { *; }
