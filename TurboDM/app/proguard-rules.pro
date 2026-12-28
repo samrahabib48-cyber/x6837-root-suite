@@ -1,0 +1,9 @@
+-keepattributes *Annotation*
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keep class kotlin.Metadata { *; }
+-dontwarn kotlin.**
+-dontwarn kotlinx.**
+-keep class com.x6837.turbodm.MainActivity { *; }
+-keep class com.x6837.turbodm.MainViewModel { *; }
+-keep class com.x6837.turbodm.service.DownloadService { *; }
+-keep class androidx.core.content.FileProvider { *; }
