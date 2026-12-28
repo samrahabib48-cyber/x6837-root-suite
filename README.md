@@ -4,12 +4,12 @@
 
 ## التحميل المباشر (الإصدار `v1.0.0`)
 
-يمكنك تحميل ملفات `APK` الموقّعة مباشرةً من صفحة [الإصدار v1.0.0](https://github.com/samrahabib48-cyber/x6837-root-suite/releases/tag/v1.0.0):
-
-| التطبيق | الوصف | الحجم | رابط التحميل |
+| التطبيق | الوصف | الحجم | رابط التحميل المباشر |
 | --- | --- | --- | --- |
-| **الوكيل الذكي** (`com.x6837.aiagent`) | وكيل ذكاء اصطناعي متعدد الخطوات (Tool Calling) مع صلاحيات روت وملفات وبحث ويب وHTTP/API | `1.02 MB` | [X6837-AI-Agent-v1.0.apk](https://github.com/samrahabib48-cyber/x6837-root-suite/releases/download/v1.0.0/X6837-AI-Agent-v1.0.apk) |
-| **مدير الروت** (`com.x6837.rootpro`) | لوحة تحكم حية + مدير نواة وبطارية + `resetprop` + عارض `service.log` + إدارة وحدات Magisk ومجمّد تطبيقات | `1.05 MB` | [X6837-Root-Pro-v1.0.apk](https://github.com/samrahabib48-cyber/x6837-root-suite/releases/download/v1.0.0/X6837-Root-Pro-v1.0.apk) |
+| **الوكيل الذكي** (`com.x6837.aiagent`) | وكيل ذكاء اصطناعي متعدد الخطوات (Tool Calling) مع صلاحيات روت وملفات وبحث ويب وHTTP/API | `1.02 MB` | [تحميل X6837-AI-Agent-v1.0.apk](https://github.com/samrahabib48-cyber/x6837-root-suite/raw/main/releases/X6837-AI-Agent-v1.0.apk) |
+| **مدير الروت** (`com.x6837.rootpro`) | لوحة تحكم حية + مدير نواة وبطارية + `resetprop` + عارض `service.log` + إدارة وحدات Magisk ومجمّد تطبيقات | `1.05 MB` | [تحميل X6837-Root-Pro-v1.0.apk](https://github.com/samrahabib48-cyber/x6837-root-suite/raw/main/releases/X6837-Root-Pro-v1.0.apk) |
+
+*(يمكنك أيضاً فتح مجلد [`releases/`](https://github.com/samrahabib48-cyber/x6837-root-suite/tree/main/releases) والضغط على اسم الملف ثم **Download raw file**).*
 
 ### بصمات التحقق (`SHA-256`)
 
@@ -21,7 +21,7 @@
 1. يتطلب نظام **Android 8.0+** (`minSdk 26`).
 2. لأن التطبيقين موقّعان بمفتاح شخصي، قد يظهر تحذير **Play Protect** — اضغط **مزيد من التفاصيل ← التثبيت على أي حال**.
 3. بعد التثبيت، امنح التطبيق صلاحية **Root** من **Magisk / KernelSU / APatch**.
-4. داخل تطبيق **الوكيل الذكي**: افتح تبويب **الإعدادات**، اختر المزوّد (`Gemini API` / `OpenRouter` / `OpenAI` / `Groq` / `DeepSeek` / `Ollama`)، وأدخل مفتاح الـ API واضغط **اختبار الاتصال** ثم **حفظ الإعدادات**.
+4. داخل تطبيق **الوكيل الذكي**: افتح تبويب **الإعدادات**، اختر المزوّد (`Gemini API` / `OpenRouter` / `OpenAI` / `Groq` / `DeepSeek` / `Ollama`)، أدخل مفتاح الـ API واضغط **اختبار الاتصال** ثم **حفظ الإعدادات**.
 
 ## البناء من المصدر
 
