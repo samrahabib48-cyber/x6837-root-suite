@@ -1,0 +1,7 @@
+-keepattributes *Annotation*
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keep class kotlin.Metadata { *; }
+-dontwarn kotlin.**
+-dontwarn kotlinx.**
+-keep class com.x6837.aiagent.MainActivity { *; }
+-keep class com.x6837.aiagent.MainViewModel { *; }
