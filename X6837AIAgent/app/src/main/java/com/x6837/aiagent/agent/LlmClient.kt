@@ -480,10 +480,11 @@ object LlmClient {
                     val parts = JSONArray()
                     if (m.text.isNotBlank()) parts.put(JSONObject().put("text", m.text))
                     m.toolCalls.forEach { tc ->
-                        val fcPart = JSONObject().put(
-                            "functionCall",
-                            JSONObject().put("name", tc.name).put("args", tc.args)
-                        )
+                        val fcObj = JSONObject().put("name", tc.name).put("args", tc.args)
+                        if (tc.id.isNotBlank() && !tc.id.startsWith("gem_")) {
+                            fcObj.put("id", tc.id)
+                        }
+                        val fcPart = JSONObject().put("functionCall", fcObj)
                         if (!tc.thoughtSignature.isNullOrBlank()) {
                             fcPart.put("thoughtSignature", tc.thoughtSignature)
                         }
@@ -494,12 +495,13 @@ object LlmClient {
                     }
                 }
                 "tool" -> {
-                    val frPart = JSONObject().put(
-                        "functionResponse",
-                        JSONObject()
-                            .put("name", m.toolName ?: "")
-                            .put("response", JSONObject().put("result", m.toolResult ?: ""))
-                    )
+                    val frObj = JSONObject()
+                        .put("name", m.toolName ?: "")
+                        .put("response", JSONObject().put("result", m.toolResult ?: ""))
+                    if (!m.toolCallId.isNullOrBlank() && !m.toolCallId.startsWith("gem_")) {
+                        frObj.put("id", m.toolCallId)
+                    }
+                    val frPart = JSONObject().put("functionResponse", frObj)
                     val prev = if (contents.length() > 0) contents.getJSONObject(contents.length() - 1) else null
                     val prevIsFr = prev?.optString("role") == "user" &&
                         prev.optJSONArray("parts")?.optJSONObject(0)?.has("functionResponse") == true
@@ -512,20 +514,43 @@ object LlmClient {
             }
         }
 
+        val isGemini3OrNewer = model.contains("gemini-3") ||
+            model.contains("gemini-4") ||
+            model.contains("hydrogen") ||
+            model.contains("helium") ||
+            model.contains("neon") ||
+            model.contains("carbon") ||
+            model.contains("argon")
+
         val genCfg = JSONObject()
-            .put("temperature", config.temperature.toDouble())
             .put("maxOutputTokens", config.maxTokens)
 
-        if (model.contains("2.5") && config.reasoningEffort != ReasoningEffort.OFF) {
-            val budget = when (config.reasoningEffort) {
-                ReasoningEffort.LOW -> 1024
-                ReasoningEffort.MEDIUM -> 4096
-                ReasoningEffort.HIGH -> 10240
-                ReasoningEffort.OFF -> 0
+        if (isGemini3OrNewer) {
+            // Gemini 3+/4+ deprecates temperature and uses thinkingLevel (LOW / MEDIUM / HIGH; never MINIMAL on 3.8 Flash)
+            val level = when (config.reasoningEffort) {
+                ReasoningEffort.OFF -> "LOW"
+                ReasoningEffort.LOW -> "LOW"
+                ReasoningEffort.MEDIUM -> "MEDIUM"
+                ReasoningEffort.HIGH -> "HIGH"
             }
-            genCfg.put("thinkingConfig", JSONObject().put("includeThoughts", true).put("thinkingBudget", budget))
-        } else if (model.contains("2.5-flash") && config.reasoningEffort == ReasoningEffort.OFF) {
-            genCfg.put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
+            val tc = JSONObject().put("thinkingLevel", level)
+            if (config.reasoningEffort != ReasoningEffort.OFF) {
+                tc.put("includeThoughts", true)
+            }
+            genCfg.put("thinkingConfig", tc)
+        } else {
+            genCfg.put("temperature", config.temperature.toDouble())
+            if (model.contains("2.5") && config.reasoningEffort != ReasoningEffort.OFF) {
+                val budget = when (config.reasoningEffort) {
+                    ReasoningEffort.LOW -> 1024
+                    ReasoningEffort.MEDIUM -> 4096
+                    ReasoningEffort.HIGH -> 10240
+                    ReasoningEffort.OFF -> 0
+                }
+                genCfg.put("thinkingConfig", JSONObject().put("includeThoughts", true).put("thinkingBudget", budget))
+            } else if (model.contains("2.5-flash") && config.reasoningEffort == ReasoningEffort.OFF) {
+                genCfg.put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
+            }
         }
 
         val payload = JSONObject()
@@ -610,7 +635,7 @@ object LlmClient {
                         if (p.has("functionCall")) {
                             val fc = p.getJSONObject("functionCall")
                             calls += WireToolCall(
-                                id = "gem_${UUID.randomUUID()}",
+                                id = fc.optString("id").ifBlank { "gem_${UUID.randomUUID()}" },
                                 name = fc.getString("name"),
                                 args = fc.optJSONObject("args") ?: JSONObject(),
                                 thoughtSignature = p.optString("thoughtSignature").takeIf { it.isNotBlank() }
@@ -649,7 +674,7 @@ object LlmClient {
                 if (p.has("functionCall")) {
                     val fc = p.getJSONObject("functionCall")
                     calls += WireToolCall(
-                        id = "gem_${UUID.randomUUID()}",
+                        id = fc.optString("id").ifBlank { "gem_${UUID.randomUUID()}" },
                         name = fc.getString("name"),
                         args = fc.optJSONObject("args") ?: JSONObject(),
                         thoughtSignature = p.optString("thoughtSignature").takeIf { it.isNotBlank() }

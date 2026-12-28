@@ -74,10 +74,11 @@ val PROVIDER_PRESETS = listOf(
         labelAr = "OpenRouter",
         type = ProviderType.OPENAI_COMPAT,
         baseUrl = "https://openrouter.ai/api/v1",
-        defaultModel = "google/gemini-2.5-flash",
+        defaultModel = "google/gemini-3.8-flash",
         suggestedModels = listOf(
-            "google/gemini-2.5-flash",
-            "google/gemini-2.5-pro",
+            "google/gemini-3.8-flash",
+            "google/gemini-4-hydrogen",
+            "google/gemini-3.5-flash-lite",
             "anthropic/claude-sonnet-4",
             "openai/gpt-4.1-mini",
             "deepseek/deepseek-r1:free",
@@ -90,9 +91,14 @@ val PROVIDER_PRESETS = listOf(
         labelAr = "Gemini API",
         type = ProviderType.GEMINI,
         baseUrl = "https://generativelanguage.googleapis.com",
-        defaultModel = "gemini-2.5-flash",
-        suggestedModels = listOf("gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.5-flash-lite", "gemini-2.0-flash"),
-        noteAr = "واجهة Google الرسمية — يدعم التفكير العميق، الرؤية (الصور)، والبث الحي SSE."
+        defaultModel = "gemini-3.8-flash",
+        suggestedModels = listOf(
+            "gemini-3.8-flash",
+            "gemini-4-hydrogen",
+            "gemini-3.5-flash-lite",
+            "gemini-3.6-flash"
+        ),
+        noteAr = "واجهة Google الرسمية — محدّثة لجيل Gemini 3.8 و Gemini 4 (تدعم التفكير العميق، الرؤية، والبث الحي SSE)."
     ),
     ProviderPreset(
         id = "anthropic",
@@ -155,7 +161,7 @@ data class AgentConfig(
     val providerType: ProviderType = ProviderType.OPENAI_COMPAT,
     val presetId: String = "openrouter",
     val baseUrl: String = "https://openrouter.ai/api/v1",
-    val model: String = "google/gemini-2.5-flash",
+    val model: String = "google/gemini-3.8-flash",
     val apiKey: String = "",
     val providerKeys: Map<String, String> = emptyMap(),
     val approvalMode: ApprovalMode = ApprovalMode.SAFE,

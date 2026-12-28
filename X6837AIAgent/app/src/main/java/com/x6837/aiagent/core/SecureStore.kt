@@ -113,12 +113,19 @@ object SecureStore {
             val o = JSONObject(raw)
             val presetId = o.optString("presetId", "openrouter")
             val activeKey = providerKeys[presetId]?.takeIf { it.isNotBlank() } ?: legacyKey
+            val savedModel = o.optString("model", "google/gemini-3.8-flash")
+            val migratedModel = when (savedModel) {
+                "gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.0-flash" -> "gemini-3.8-flash"
+                "gemini-2.5-flash-lite" -> "gemini-3.5-flash-lite"
+                "google/gemini-2.5-pro", "google/gemini-2.5-flash" -> "google/gemini-3.8-flash"
+                else -> savedModel
+            }
             AgentConfig(
                 providerType = ProviderType.entries.firstOrNull { it.name == o.optString("providerType") }
                     ?: ProviderType.OPENAI_COMPAT,
                 presetId = presetId,
                 baseUrl = o.optString("baseUrl", "https://openrouter.ai/api/v1"),
-                model = o.optString("model", "google/gemini-2.5-flash"),
+                model = migratedModel,
                 apiKey = activeKey,
                 providerKeys = providerKeys,
                 approvalMode = ApprovalMode.entries.firstOrNull { it.name == o.optString("approvalMode") }
